@@ -29,6 +29,7 @@
       den.aspects.programs.less
       den.aspects.programs.nh
       den.aspects.programs.podman
+      den.aspects.programs.reverse-proxy
       den.aspects.programs.ripgrep
       den.aspects.programs.ssh
       den.aspects.programs.zoxide

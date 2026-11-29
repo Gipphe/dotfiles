@@ -44,10 +44,14 @@ let
         NetworkPrediction = true;
         NoDefaultBookmarks = true;
         DNSOverHTTPS = {
-          Enabled = true;
+          # Use Firewalla's builtin DNSOverHTTPS
+          Enabled = false;
           ProviderURL = "https://dns.quad9.net/dns-query";
-          Locked = true;
-          ExcludedDomains = [ ];
+          Locked = false;
+          ExcludedDomains = [
+            "sodium.lan"
+            "titanium.lan"
+          ];
           Fallback = false;
         };
         SearchEngines = import ./_search-engines.nix;
