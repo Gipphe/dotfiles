@@ -123,82 +123,91 @@ in
       };
     };
 
-    nixos = { user }: { pkgs, lib, ... }: {
-      imports = [
-        ./_hardware-configuration.nix
-        inputs.disko.nixosModules.disko
-        ./_disks
-        "${inputs.nixos-hardware}/common/gpu/nvidia/ampere"
-      ]
-      ++ builtins.attrValues {
-        inherit (inputs.nixos-hardware.nixosModules)
-          common-pc
-          common-pc-ssd
-          ;
-      };
-
-      programs.gamemode.settings = {
-        gpu.gpu_device = 1;
-      };
-
-      services.sunshine = {
-        settings.output_name = "DP-2";
-        applications.apps =
-          let
-            detached = pkgs.writeShellApplication {
-              name = "sunshine-steam-detached";
-              text = ''
-                setsid steam steam://open/bigpicture
-                sleep 3s
-                hyprctl dispatch 'hl.dsp.workspace.toggle_special("steam")'
-                hyprctl dispatch 'hl.dsp.window.move { initialclass = "steam", workspace = "special:steam" }'
-              '';
-            };
-            undo = pkgs.writeShellApplication {
-              name = "sunshine-steam-undo";
-              text = ''
-                setsid steam steam://close/bigpicture
-                hyprctl dispatch 'hl.dsp.workspace.toggle_special("steam")'
-              '';
-            };
-          in
-          [
-            {
-              name = "Steam Big Picture (dedicated workspace)";
-              detached = [ (lib.getExe detached) ];
-              prep-cmd = [
-                {
-                  do = "";
-                  undo = lib.getExe undo;
-                }
-              ];
-              image-path = "steam.png";
-            }
-          ];
-      };
-
-      hardware.nvidia.prime.nvidiaBusId = "PCI:1@0:0:0";
-
-      system.stateVersion = "26.05";
-
-      boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
-
-      services.openssh = {
-        enable = true;
-        openFirewall = true;
-        settings = {
-          PasswordAuthentication = false;
-          KbdInteractiveAuthentication = false;
-          PermitRootLogin = "no";
-          AllowUsers = [ user.userName ];
-          MaxAuthTries = 3;
-          PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+    nixos =
+      { user }:
+      {
+        pkgs,
+        lib,
+        config,
+        ...
+      }:
+      {
+        imports = [
+          ./_hardware-configuration.nix
+          inputs.disko.nixosModules.disko
+          ./_disks
+          "${inputs.nixos-hardware}/common/gpu/nvidia/ampere"
+        ]
+        ++ builtins.attrValues {
+          inherit (inputs.nixos-hardware.nixosModules)
+            common-pc
+            common-pc-ssd
+            ;
         };
-      };
 
-      users.users.${user.userName}.openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLC+gAQcmXgnkb9seOXdDln/HQkAxxL9s4+hXRJUm0P u0_a342@localhost"
-      ];
-    };
+        programs.gamemode.settings = {
+          gpu.gpu_device = 1;
+        };
+
+        services.sunshine = {
+          settings.output_name = "DP-2";
+          applications.apps =
+            let
+              detached = pkgs.writeShellApplication {
+                name = "sunshine-steam-detached";
+                text = ''
+                  setsid steam steam://open/bigpicture
+                  sleep 3s
+                  hyprctl dispatch 'hl.dsp.workspace.toggle_special("steam")'
+                  hyprctl dispatch 'hl.dsp.window.move { initialclass = "steam", workspace = "special:steam" }'
+                '';
+              };
+              undo = pkgs.writeShellApplication {
+                name = "sunshine-steam-undo";
+                text = ''
+                  setsid steam steam://close/bigpicture
+                  hyprctl dispatch 'hl.dsp.workspace.toggle_special("steam")'
+                '';
+              };
+            in
+            [
+              {
+                name = "Steam Big Picture (dedicated workspace)";
+                detached = [ (lib.getExe detached) ];
+                prep-cmd = [
+                  {
+                    do = "";
+                    undo = lib.getExe undo;
+                  }
+                ];
+                image-path = "steam.png";
+              }
+            ];
+        };
+
+        hardware.nvidia.prime.nvidiaBusId = "PCI:1@0:0:0";
+
+        system.stateVersion = "26.05";
+
+        boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+
+        services.openssh = {
+          enable = true;
+          openFirewall = true;
+          settings = {
+            PasswordAuthentication = false;
+            KbdInteractiveAuthentication = false;
+            PermitRootLogin = "no";
+            AllowUsers = [ user.userName ];
+            MaxAuthTries = 3;
+            PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+          };
+        };
+
+        users.users.${user.userName}.openssh.authorizedKeys.keys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLC+gAQcmXgnkb9seOXdDln/HQkAxxL9s4+hXRJUm0P u0_a342@localhost"
+          config.sensitive.values.values."boron/sodium.ssh.pub"
+        ];
+      };
   };
 }
