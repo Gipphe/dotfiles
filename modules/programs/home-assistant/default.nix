@@ -4,6 +4,8 @@
       enable = true;
       openFirewallForComponents = true;
 
+      customComponents = [ (pkgs.callPackage ./_dreame.nix { }) ];
+
       extraComponents = [
         # Components required to complete the onboarding
         "analytics"
