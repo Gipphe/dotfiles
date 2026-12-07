@@ -69,9 +69,10 @@
     # up-to-date for comfyui
     comfyui.url = "github:Gipphe/comfyui-nix";
 
-    # Do not override its nixpkgs input, it is configured for specific versions
-    # of each of the plugins
-    giphtvim.url = "github:Gipphe/giphtvim";
+    giphtvim = {
+      url = "github:Gipphe/giphtvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Do not override its nixpkgs input, it invalidates the cachix cache, and
     # will probably break things.
