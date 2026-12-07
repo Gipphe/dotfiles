@@ -15,7 +15,7 @@
         };
         "aarch64-linux" = pkgs.fetchzip {
           url = "https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz";
-          hash = "sha256-eiE5ww4w4j0teJII9ijJnYJjzTCXE0/C6FApPMmehqE";
+          hash = "sha256-3gU5WmsEl9clzD5mssJFrnYGiukdxiwOgGUqrhIZKgI=";
           stripRoot = false;
         };
       };
