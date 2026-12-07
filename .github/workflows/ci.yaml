@@ -17,7 +17,7 @@ jobs:
       NIX_CONFIG: "access-tokens = github.com=${{ secrets.DOTFILES_SECRETS_PAT }}"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: DeterminateSystems/determinate-nix-action@4b040423529d49b1a19ba918742e0aa9aa95031a
+      - uses: DeterminateSystems/determinate-nix-action@dc616ff0f765e3d16f5719801515cdfbddd37cd2
       - name: Find checks
         id: find-checks
         run: |
@@ -42,8 +42,8 @@ jobs:
       NIX_CONFIG: "access-tokens = github.com=${{ secrets.DOTFILES_SECRETS_PAT }}"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: DeterminateSystems/determinate-nix-action@4b040423529d49b1a19ba918742e0aa9aa95031a
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866
+      - uses: DeterminateSystems/determinate-nix-action@dc616ff0f765e3d16f5719801515cdfbddd37cd2
+      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d
         with:
           name: gipphe
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
