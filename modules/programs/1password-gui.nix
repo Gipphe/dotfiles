@@ -48,8 +48,6 @@
         text = ''
           vivaldi-bin
           vivaldi
-          floorp-bin
-          floorp
           librewolf-bin
           librewolf
           zen

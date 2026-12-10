@@ -3,7 +3,6 @@
   den.aspects.profiles.applications.includes = [
     den.aspects.programs._1password-gui
     den.aspects.programs.filen-desktop
-    den.aspects.programs.floorp
     den.aspects.programs.gimp
     den.aspects.programs.localsend
     den.aspects.programs.logseq
