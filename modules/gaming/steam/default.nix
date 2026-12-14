@@ -8,15 +8,15 @@
       ])
     ];
     homeManager = { pkgs, ... }: {
-      wayland.windowManager.hyprland.settings.window_rule = [
+      programs.umbriel.settings.window_rule = [
         {
           match.title = "Friends List";
-          match.class = "steam";
-          float = true;
+          match.app_id = "^steam$";
+          default_floating = true;
         }
         {
-          match.initial_class = "steam_app_.+";
-          fullscreen = true;
+          match.app_id = "^steam_app_.+$";
+          default_maximize = true;
         }
       ];
       xdg.configFile."autostart/steam.desktop".source = "${

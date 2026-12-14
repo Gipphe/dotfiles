@@ -40,9 +40,9 @@
           diff.doc = "Diff GUI settings from settings in repo";
           diff.cmd = lib.getExe noctalia-diff-settings;
         };
-        gipphe.core.wm.bind = {
-          "SUPER + space".action.spawn = "${ipc} panel-toggle launcher";
-          "SUPER + C".action.spawn = "${ipc} panel-toggle clipboard";
+        programs.umbriel.settings.keybinds = {
+          "Mod+Space" = "spawn ${ipc} panel-toggle launcher";
+          "Mod+C" = "spawn ${ipc} panel-toggle clipboard";
         };
       };
     nixos = { lib, ... }: {

@@ -3,7 +3,7 @@
   den.aspects.hardware.peripheral.logitech.g903 = { user }: {
     homeManager = { pkgs, ... }: {
       home.packages = [ pkgs.piper ];
-      wayland.windowManager.hyprland.settings.device = [
+      programs.umbriel.settings.input.device = [
         {
           name = "logitech-g903-ls-1";
           scroll_method = "no_scroll";

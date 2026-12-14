@@ -39,12 +39,13 @@
           home = {
             packages = [ cfg.package ];
           };
-          wayland.windowManager.hyprland.settings.window_rule = [
+          programs.umbriel.settings.window_rule = [
             {
-              match.float = true;
-              match.class = "net-runelite-client-RuneLite";
+              match.is_floating = true;
+              match.app_id = "^net-runelite-client-RuneLite$";
               match.title = "^(win\\d+)$";
-              no_focus = true;
+              default_focused = false;
+              focus_on_activate = false;
             }
           ];
         };

@@ -14,8 +14,8 @@
           enable = true;
           shellWrapperName = "y";
         };
-        gipphe.core.wm.bind = lib.mkIf user.settings.programs.yazi.default {
-          "SUPER + E".action.spawn = "${file_manager_script}";
+        programs.umbriel.settings.keybinds = lib.mkIf user.settings.programs.yazi.default {
+          "Mod + E" = "${file_manager_script}";
         };
       };
   };

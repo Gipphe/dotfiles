@@ -1,19 +1,8 @@
 {
   den.aspects.programs.pipewire = {
-    homeManager =
-      { pkgs, ... }:
-      let
-        wpctl = "${pkgs.wireplumber}/bin/wpctl";
-      in
-      {
-        home.packages = [ pkgs.wireplumber ];
-        gipphe.core.wm.bind = {
-          "XF86AudioRaiseVolume".action.spawn = "${wpctl} set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+";
-          "XF86AudioLowerVolume".action.spawn = "${wpctl} set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-";
-          "XF86AudioMute".action.spawn = "${wpctl} set-mute @DEFAULT_AUDIO_SINK@ toggle";
-          "XF86AudioMicMute".action.spawn = "${wpctl} set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
-        };
-      };
+    homeManager = { pkgs, ... }: {
+      home.packages = [ pkgs.wireplumber ];
+    };
     nixos = {
       # Enable sound with pipewire.
       security.rtkit.enable = true;

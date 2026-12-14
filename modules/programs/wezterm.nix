@@ -36,7 +36,10 @@
             default_cursor_style = "BlinkingBar";
             # Disable easing for cursor; blinking text and visual bell
             animation_fps = 1;
+            cursor_blink_ease_in = "Constant";
+            cursor_blink_ease_out = "Constant";
             warn_about_missing_glyphs = false;
+            window_decorations = "RESIZE";
           }
         ];
         "wezterm.lua".content = /* lua */ ''
@@ -55,8 +58,8 @@
         ];
         sessionVariables.TERMINAL = "${module.config.wrapper}/bin/wezterm";
       };
-      gipphe.core.wm.bind = {
-        "SUPER + Return".action.spawn = "${module.config.wrapper}/bin/wezterm";
+      programs.umbriel.settings.keybinds = {
+        "Mod+Return" = "spawn ${module.config.wrapper}/bin/wezterm";
       };
 
       xdg.terminal-exec.settings.default = [ "wezterm.desktop" ];

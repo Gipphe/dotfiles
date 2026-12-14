@@ -1,7 +1,7 @@
 {
   writeNushellApplication,
   wezterm,
-  hyprland,
+  umbriel,
   grim,
   fastfetch,
   unclutter,
@@ -49,7 +49,7 @@ writeNushellApplication {
   name = "md:fastfetch";
   runtimeInputs = [
     wezterm
-    hyprland
+    umbriel
     grim
     fastfetch
     unclutter
@@ -60,14 +60,14 @@ writeNushellApplication {
       let job_id = (job spawn { wezterm start --class neofetch --always-new-process -- bash -c 'sleep 1s && fastfetch --config "${cfg}" && read -p ""' })
       sleep 5sec
 
-      let window = (hyprctl clients -j | from json | where class == "neofetch" | first)
+      let window = (umbriel windows --json | from json | where class == "neofetch" | first)
       if $window == null {
         print -e "fastfetch did not spawn properly"
         job kill $job_id
         exit 1
       }
 
-      let pos = ($"($window.at.0),($window.at.1)")
+      let pos = $"($window.at.0),($window.at.1)"
       # let dim = ($"($window.size.0)x($window.size.1)")
       let dim = "900x410"
       let g = $"($pos) ($dim)"
