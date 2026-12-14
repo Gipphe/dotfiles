@@ -13,9 +13,12 @@
           })
         ];
       };
+      autostart = pkgs.writeShellScript "filen-autostart" ''
+        sleep 60s && ${pkg}/bin/filen-desktop
+      '';
     in
     {
       home.packages = [ pkg ];
-      gipphe.core.wm.triggers.on-startup.filen-desktop.command = "sleep 60s && ${pkg}/bin/filen-desktop";
+      programs.umbriel.settings.autostart = [ autostart ];
     };
 }

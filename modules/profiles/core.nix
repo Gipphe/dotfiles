@@ -9,7 +9,6 @@
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];
   den.aspects.profiles.core.includes = [
     den.aspects.core
-    den.aspects.core.wm
     den.aspects.programs.gipphe
     den.aspects.programs.nix
     den.aspects.system.cursor
