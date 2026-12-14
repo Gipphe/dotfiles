@@ -171,21 +171,6 @@
         "type": "github"
       }
     },
-    "crane": {
-      "locked": {
-        "lastModified": 1793585954,
-        "narHash": "sha256-tXvzytP+yKObBT9UpMoqA8AINfq62ZzeOcGFiCJ8ouo=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "8782adaf7e415975d2737b41ccca93b08a8f7d9f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
     "den": {
       "locked": {
         "lastModified": 1796945209,
@@ -1425,28 +1410,6 @@
         "type": "github"
       }
     },
-    "maki": {
-      "inputs": {
-        "crane": "crane",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1796902009,
-        "narHash": "sha256-BERlPRTQo1HOc1Fb9Z4MWHSdfHXKVzQ/7VnEcIU0gc8=",
-        "owner": "tontinton",
-        "repo": "maki",
-        "rev": "ad5c34ea88a38b862eb79101d1ec54da5242b691",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tontinton",
-        "repo": "maki",
-        "type": "github"
-      }
-    },
     "nix-cachyos-kernel": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -2263,7 +2226,6 @@
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "import-tree": "import-tree",
-        "maki": "maki",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-gaming": "nix-gaming",
         "nix-index-db": "nix-index-db",
@@ -2288,27 +2250,6 @@
         "tricorder": "tricorder",
         "wrappers": "wrappers_2",
         "zen-browser": "zen-browser"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "maki",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793610678,
-        "narHash": "sha256-5V08BokWHSUU962Kcr/uSTWyy+1NqB7pjuyqjqXTqQU=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "6b29b8e8d3cc8ebda9342fbbcc7ac06eff58e2fb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
       }
     },
     "scss-reset": {
