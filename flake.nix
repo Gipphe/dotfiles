@@ -88,10 +88,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Do not override its nixpkgs input, it invalidates the cachix cache, and
-    # will probably break things.
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
-
     tricorder.url = "github:tweag/tricorder";
 
     dolphin-overlay = {
@@ -110,6 +106,12 @@
       url = "github:ruflas/headset-battery-indicator";
       flake = false;
     };
+
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
+    # Do not override its nixpkgs input, it invalidates the cachix cache, and
+    # will probably break things.
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
     noctalia-official-plugins = {
       url = "github:noctalia-dev/official-plugins";
