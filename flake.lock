@@ -2260,11 +2260,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1796032091,
-        "narHash": "sha256-ZgHdt8jA0ixVLKXbSswQphflQuwAqbguMK00iK2/Zl4=",
+        "lastModified": 1797344240,
+        "narHash": "sha256-M5s0WJx69spYhD0urbloeurHH3B0K1QNvAJFR+xkhnA=",
         "owner": "Gipphe",
         "repo": "dotfiles-secrets",
-        "rev": "7355d4234a498d2c0f07d867f8b8c4a42ff3cfbd",
+        "rev": "7aa9917a0ddd18181742dc723d7d1acd796adf26",
         "type": "github"
       },
       "original": {
