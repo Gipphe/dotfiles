@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{
   den.quirks.nushell-abbrs.description = "Abbreviations";
   den.aspects.programs.nushell.homeManager =
     {
@@ -24,9 +24,6 @@
 
         nushell = {
           enable = true;
-          # TODO: Remove once nushell 0.117.0 is in nixos-unstable.
-          # See https://nixpk.gs/pr-tracker.html?pr=586153
-          package = inputs.nixpkgs-nushell.legacyPackages.${pkgs.stdenv.hostPlatform.system}.nushell;
           envFile.text = /* nu */ ''
             $env.TRANSIENT_PROMPT_COMMAND = ^starship module character
             $env.TRANSIENT_PROMPT_INDICATOR = ""
