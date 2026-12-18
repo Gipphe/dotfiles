@@ -6,7 +6,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:nixos/nixos-hardware";
-    nixpkgs-nushell.url = "github:indium114/nixpkgs/nushell/0.117.0";
 
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid";
