@@ -1846,22 +1846,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-nushell_2": {
-      "locked": {
-        "lastModified": 1795005909,
-        "narHash": "sha256-hRikNmXMFoqL12Ob/8JUv4kC7Xv845bTNZqXfO9Dx4k=",
-        "owner": "indium114",
-        "repo": "nixpkgs",
-        "rev": "1eaa98d9fd356fd12ef391964889cc3f452d144f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "indium114",
-        "ref": "nushell/0.117.0",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1793494649,
@@ -2218,7 +2202,6 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-raspberrypi": "nixos-raspberrypi",
         "nixpkgs": "nixpkgs_8",
-        "nixpkgs-nushell": "nixpkgs-nushell_2",
         "nixpkgs-raspberrypi": [
           "nixos-raspberrypi",
           "nixpkgs"
