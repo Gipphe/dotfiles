@@ -14,6 +14,7 @@
       den.aspects.profiles.keyring
       den.aspects.profiles.secrets
 
+      den.aspects.programs.actual.server
       den.aspects.programs.atuin
       den.aspects.programs.bat
       den.aspects.programs.btop
