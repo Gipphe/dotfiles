@@ -1,4 +1,4 @@
-{ den, ... }: {
+{ den, inputs, ... }: {
   den.aspects.programs.home-assistant = {
     includes = [ den.aspects.programs.home-assistant._ ];
     nixos =
@@ -9,6 +9,11 @@
       {
         services.home-assistant = {
           enable = true;
+          package =
+            inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.home-assistant.overrideAttrs
+              {
+                doInstallCheck = false;
+              };
           openFirewallForComponents = true;
 
           customComponents = [ (pkgs.callPackage ./_dreame.nix { }) ];
@@ -24,11 +29,11 @@
             # https://www.home-assistant.io/integrations/isal
             "isal"
 
-            "kegtron"
-            "unifi_discovery"
-            "playstation_network"
-            "cast"
             "androidtv_remote"
+            "cast"
+            "kegtron"
+            "playstation_network"
+            "unifi_discovery"
           ];
           config = {
             # Includes dependencies for a basic setup

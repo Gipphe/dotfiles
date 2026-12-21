@@ -15,7 +15,7 @@
         };
         "aarch64-linux" = pkgs.fetchzip {
           url = "https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz";
-          hash = "sha256-3gU5WmsEl9clzD5mssJFrnYGiukdxiwOgGUqrhIZKgI=";
+          hash = "sha256-3tnokWgMpCJzgDjLTxp3rRVTA/9L2E63TiNFPDUVKUU=";
           stripRoot = false;
         };
       };
@@ -72,6 +72,7 @@
             "hass_players"
             "sendspin"
             "sendspin_source"
+            "sonos"
             "spotify"
             "spotify_connect"
             "storytel"
