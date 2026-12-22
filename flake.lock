@@ -207,26 +207,6 @@
         "type": "github"
       }
     },
-    "dolphin-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1782425889,
-        "narHash": "sha256-edRB807ielMN0r6ZE/QJh608NyFPi88FXVfjpjdJeYQ=",
-        "owner": "Gipphe",
-        "repo": "dolphin-overlay",
-        "rev": "651cdf379c3bc090da41a5edaa7a6d6edd0f2238",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Gipphe",
-        "repo": "dolphin-overlay",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -2186,7 +2166,6 @@
         "comfyui": "comfyui",
         "den": "den",
         "disko": "disko",
-        "dolphin-overlay": "dolphin-overlay",
         "flake-parts": "flake-parts_2",
         "flaketilities": "flaketilities",
         "giphtvim": "giphtvim",
