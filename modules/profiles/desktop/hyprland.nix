@@ -26,8 +26,7 @@
     # den.aspects.programs.cliphist
     # den.aspects.programs.clipse
 
-    den.aspects.programs.dolphin
-    # den.aspects.programs.thunar
+    den.aspects.programs.luciole
 
     # Pinentry
     den.aspects.programs.pinentry-curses
