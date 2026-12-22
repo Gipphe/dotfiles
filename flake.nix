@@ -93,11 +93,6 @@
 
     tricorder.url = "github:tweag/tricorder";
 
-    dolphin-overlay = {
-      url = "github:Gipphe/dolphin-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
     pyproject-nix = {
