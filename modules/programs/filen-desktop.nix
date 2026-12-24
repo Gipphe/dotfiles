@@ -19,6 +19,6 @@
     in
     {
       home.packages = [ pkg ];
-      programs.umbriel.settings.autostart = [ autostart ];
+      programs.umbriel.settings.general.autostart = [ autostart ];
     };
 }
