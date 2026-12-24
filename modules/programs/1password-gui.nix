@@ -4,7 +4,7 @@
     includes = [ (den.batteries.unfree [ "1password" ]) ];
     homeManager = { osConfig, pkgs, ... }: {
       programs.umbriel.settings = {
-        autostart = [
+        general.autostart = [
           (pkgs.writeShellScript "1password-autostart" ''
             ${osConfig.programs._1password-gui.package}/bin/1password --silent
           '')
