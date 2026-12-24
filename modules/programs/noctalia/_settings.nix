@@ -31,7 +31,6 @@
           members = [
             "widget"
             "special-workspaces"
-            "hypr-submap"
             "toggle"
           ];
           opacity = 1;

@@ -23,7 +23,7 @@
       den.aspects.profiles.calendar
       den.aspects.profiles.cli
       den.aspects.profiles.core
-      den.aspects.profiles.desktop.hyprland
+      den.aspects.profiles.desktop.umbriel
       den.aspects.profiles.email
       den.aspects.profiles.gaming
       den.aspects.profiles.gaming.stream.host
@@ -56,20 +56,6 @@
           timeout = 330;
         };
       };
-      wayland.windowManager.hyprland.settings.monitor = [
-        {
-          output = "desc:Samsung Display Corp. 0x4193";
-          mode = "preferred";
-          position = "0x0";
-          scale = "auto";
-        }
-        {
-          output = "";
-          mode = "preferred";
-          position = "auto-down";
-          scale = "auto";
-        }
-      ];
 
       programs = {
         ssh.settings."sodium.lan" = {
@@ -77,6 +63,7 @@
           user = "gipphe";
           identityFile = config.sensitive.secrets.secrets."boron/sodium.ssh";
         };
+        umbriel.settings.output.eDP-1.scale = 1.5;
       };
 
       services.syncthing.guiCredentials.passwordFile =

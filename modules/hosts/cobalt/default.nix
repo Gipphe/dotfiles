@@ -23,7 +23,7 @@
       den.aspects.profiles.calendar
       den.aspects.profiles.cli
       den.aspects.profiles.core
-      den.aspects.profiles.desktop.hyprland
+      den.aspects.profiles.desktop.umbriel
       den.aspects.profiles.email
       den.aspects.profiles.gaming
       den.aspects.profiles.gc

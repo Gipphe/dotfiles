@@ -6,10 +6,10 @@
         noctalia = "${lib.getExe' config.programs.noctalia.package "noctalia"} msg";
       in
       {
-        gipphe.core.wm.bind = {
-          "XF86AudioPlay".action.spawn = "${noctalia} media toggle";
-          "XF86AudioPrev".action.spawn = "${noctalia} media previous";
-          "XF86AudioNext".action.spawn = "${noctalia} media next";
+        programs.umbriel.settings.keybinds = {
+          "XF86AudioPlay" = "${noctalia} media toggle";
+          "XF86AudioPrev" = "${noctalia} media previous";
+          "XF86AudioNext" = "${noctalia} media next";
         };
       };
     nixos =

@@ -1,12 +1,19 @@
 {
   den.aspects.programs.qalculate.homeManager = { pkgs, ... }: {
     home.packages = [ pkgs.qalculate-qt ];
-    wayland.windowManager.hyprland.settings.window_rule = [
+    programs.umbriel.settings.window_rule = [
       {
-        match.initial_class = "io.github.Qalculate.qalculate-qt";
-        float = true;
-        size = "(monitor_w * 0.5) (monitor_h * 0.5)";
-        center = true;
+        match.app_id = "io.github.Qalculate.qalculate-qt";
+        default_floating = true;
+        default_floating_size = {
+          width = 0.5;
+          height = 0.8;
+        };
+        default_position = {
+          x = 0;
+          y = 0;
+          anchor = "center";
+        };
       }
     ];
   };

@@ -24,8 +24,8 @@
             BROWSER = "${pkg}/bin/vivaldi";
           };
         };
-        gipphe.core.wm.bind = lib.mkIf config.settings.default {
-          "SUPER + B".action.spawn = "${pkg}/bin/vivaldi";
+        programs.umbriel.settings.keybinds = lib.mkIf config.settings.default {
+          "Mod+B" = "${pkg}/bin/vivaldi";
         };
       };
   };

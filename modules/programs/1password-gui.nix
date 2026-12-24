@@ -10,13 +10,18 @@
         ...
       }:
       {
-        wayland.windowManager.hyprland.settings.window_rule = [
+        programs.umbriel.settings.window_rule = [
           {
-            match.title = "Quick Access - 1Password";
-            match.class = "1Password";
-            float = true;
-            stay_focused = true;
-            allows_input = true;
+            match.title = "^Quick Access - 1Password$";
+            match.app_id = "1Password";
+            default_floating = true;
+            block_capture = true;
+            focus_on_activate = true;
+            confine_pointer = true;
+          }
+          {
+            match.title = "1Password";
+            block_capture = true;
           }
         ];
         gipphe.core.wm = {

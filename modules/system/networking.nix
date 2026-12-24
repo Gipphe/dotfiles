@@ -1,22 +1,12 @@
 { den, ... }: {
   den.aspects.system.networking = {
     includes = [ den.aspects.system.networking.core ];
-    homeManager =
-      { pkgs, ... }:
-      {
-        gipphe.core.wm.bind = {
-          "XF86WLAN".action.spawn = "${pkgs.networkmanager}/bin/nmcli radio wifi toggle";
-        };
-      };
+    homeManager = { config, ... }: {
+      programs.umbriel.settings.keybinds."XF86WLAN" =
+        "spawn ${config.programs.noctalia.package}/bin/noctalia msg wifi-toggle";
+    };
   };
   den.aspects.system.networking.core = {
-    homeManager =
-      { pkgs, ... }:
-      {
-        gipphe.core.wm.bind = {
-          "XF86WLAN".action.spawn = "${pkgs.networkmanager}/bin/nmcli radio wifi toggle";
-        };
-      };
     nixos = { host, user }: { config, ... }: {
       networking = {
         inherit (host) hostName;

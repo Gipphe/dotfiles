@@ -9,7 +9,6 @@
         imagemagick
         jq
         mpv
-        wf-recorder
         ;
     };
     homeManager = { pkgs, ... }: {
@@ -26,12 +25,12 @@
           bc
           coreutils
           grim
-          hyprpicker
           procps
           slurp
           swappy
           tesseract
           translate-shell
+          wf-recorder
           xdg-utils
           zbar
           ;
