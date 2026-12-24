@@ -2,15 +2,14 @@
 {
   den.aspects.programs._1password-gui = {
     includes = [ (den.batteries.unfree [ "1password" ]) ];
-    homeManager =
-      {
-        osConfig,
-        pkgs,
-        lib,
-        ...
-      }:
-      {
-        programs.umbriel.settings.window_rule = [
+    homeManager = { osConfig, pkgs, ... }: {
+      programs.umbriel.settings = {
+        autostart = [
+          (pkgs.writeShellScript "1password-autostart" ''
+            ${osConfig.programs._1password-gui.package}/bin/1password --silent
+          '')
+        ];
+        window_rule = [
           {
             match.title = "^Quick Access - 1Password$";
             match.app_id = "1Password";
@@ -24,22 +23,12 @@
             block_capture = true;
           }
         ];
-        gipphe.core.wm = {
-          triggers.on-startup._1password.command = "1password --silent";
-          bind =
-            let
-              pkg = osConfig.programs._1password-gui.package;
-              quick-access = lib.getExe (
-                pkgs.writeShellScriptBin "1password-quick-access" ''
-                  ${pkg}/bin/1password --quick-access
-                ''
-              );
-            in
-            {
-              "CTRL + SHIFT + space".action.spawn = quick-access;
-            };
+        keybinds = {
+          "Ctrl+Shift+Space" =
+            "spawn ${osConfig.programs._1password-gui.package}/bin/1password --quick-access";
         };
       };
+    };
 
     # Allows the 1password browser extension to connect to the GUI app
     nixos = { user }: {
