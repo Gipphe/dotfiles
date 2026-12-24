@@ -9,9 +9,7 @@
     # den.aspects.programs.hypridle
     den.aspects.programs.hyprlock
 
-    # den.aspects.programs.ly
-    den.aspects.programs.sddm
-    # den.aspects.programs.greetd
+    den.aspects.programs.noctalia-greeter
 
     # den.aspects.programs.plymouth
 
