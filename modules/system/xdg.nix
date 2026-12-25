@@ -28,6 +28,8 @@
             createDirectories = true;
             setSessionVariables = false;
           };
+
+          autostart.enable = true;
         };
       };
     nixos = {
