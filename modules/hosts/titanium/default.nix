@@ -88,7 +88,7 @@ in
       home.packages = [
         pkgs.megasync
       ];
-      programs.umbriel.settings.outputs = {
+      programs.umbriel.settings.output = {
         ${monitors.left} = {
           mode = "highest_resolution";
           position = [
