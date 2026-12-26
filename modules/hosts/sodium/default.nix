@@ -16,6 +16,7 @@
 
       den.aspects.programs.actual.server
       den.aspects.programs.atuin
+      den.aspects.programs.audiobookshelf
       den.aspects.programs.bat
       den.aspects.programs.btop
       den.aspects.programs.curl
