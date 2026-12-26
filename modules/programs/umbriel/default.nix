@@ -19,26 +19,6 @@
               center_on_overview_select = true;
             };
           };
-          appearance = {
-            title_bar = {
-              mode = "negotiated";
-            };
-            # gaps_in = 2;
-            # gaps_out = 2;
-            border_width = 1;
-            corner_radius = 6;
-
-            blur = {
-              enabled = true;
-              radius = 3;
-            };
-          };
-          colors = {
-            border = {
-              focused = "#c6a0f6FF";
-              unfocused = "#00000088";
-            };
-          };
         };
       };
     };
