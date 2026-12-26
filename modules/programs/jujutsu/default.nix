@@ -74,6 +74,7 @@
               nextbookmark = "roots(@:: & bookmarksandheads)";
               default = "present(@) | ancestors(immutable_heads()::, 2) | present(trunk())";
             };
+            revsets.bookmark-advance-to = "@-";
             aliases = {
               lol = [
                 "log"
