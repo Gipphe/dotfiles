@@ -97,10 +97,12 @@ in
           ];
           scale = 1.0;
           focus_at_startup = true;
+          workspaces = "global";
         };
         ${monitors.right} = {
           mode = "highest_resolution";
           scale = 1.0;
+          workspaces = "global";
         };
       };
       services.syncthing = {
