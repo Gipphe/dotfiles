@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  den.aspects.programs.home-assistant.media-assistant.nixos =
+  den.aspects.programs.music-assistant.nixos =
     {
       options,
       pkgs,
