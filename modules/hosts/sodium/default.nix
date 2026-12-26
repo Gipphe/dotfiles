@@ -28,6 +28,7 @@
       den.aspects.programs.gnutar
       den.aspects.programs.home-assistant
       den.aspects.programs.less
+      den.aspects.programs.music-assistant
       den.aspects.programs.nh
       den.aspects.programs.podman
       den.aspects.programs.reverse-proxy

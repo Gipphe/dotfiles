@@ -1,111 +1,112 @@
-{ den, inputs, ... }: {
+{ inputs, ... }: {
   den.aspects.programs.home-assistant = {
-    includes = [ den.aspects.programs.home-assistant._ ];
     nixos =
       { pkgs, config, ... }:
       let
         yaml = pkgs.formats.yaml { };
       in
       {
-        services.home-assistant = {
-          enable = true;
-          package =
-            inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.home-assistant.overrideAttrs
-              {
-                doInstallCheck = false;
-              };
-          openFirewallForComponents = true;
-
-          customComponents = [ (pkgs.callPackage ./_dreame.nix { }) ];
-
-          extraComponents = [
-            # Components required to complete the onboarding
-            "analytics"
-            "google_translate"
-            "met"
-            "radio_browser"
-            "shopping_list"
-            # Recommended for fast zlib compression
-            # https://www.home-assistant.io/integrations/isal
-            "isal"
-
-            "androidtv_remote"
-            "cast"
-            "kegtron"
-            "playstation_network"
-            "unifi_discovery"
-          ];
-          config = {
-            # Includes dependencies for a basic setup
-            # https://www.home-assistant.io/integrations/default_config/
-            default_config = { };
-            homeassistant = { };
-            http = {
-              use_x_forwarded_for = true;
-              trusted_proxies = [
-                "127.0.0.1"
-                "::1"
-              ];
-              server_host = [
-                "0.0.0.0"
-                "::"
-              ];
-              server_port = 8123;
-            };
-            lovelace = {
-              resources = [ ];
-              dashboards = {
-                shield-living-room = {
-                  mode = "yaml";
-                  title = "SHIELD Living Room";
-                  icon = "mdi:remote";
-                  show_in_sidebar = true;
-                  filename = yaml.generate "shield-living-room.yaml" {
-                    views = [
-                      {
-                        type = "sections";
-                        sections = [
-                          {
-                            type = "grid";
-                            cards = [ (import ./_shield-remote.nix { entity = "shield_living_room"; }) ];
-                          }
-                        ];
-                      }
-                    ];
-                  };
+        services = {
+          home-assistant = {
+            enable = true;
+            package =
+              inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.home-assistant.overrideAttrs
+                {
+                  doInstallCheck = false;
                 };
-                shield-bedroom = {
-                  mode = "yaml";
-                  title = "SHIELD Bedroom";
-                  icon = "mdi:remote";
-                  show_in_sidebar = true;
-                  filename = yaml.generate "shield-bedroom.yaml" {
-                    views = [
-                      {
-                        type = "sections";
-                        sections = [
-                          {
-                            type = "grid";
-                            cards = [ (import ./_shield-remote.nix { entity = "shield"; }) ];
-                          }
-                        ];
-                      }
-                    ];
+            openFirewallForComponents = true;
+
+            customComponents = [ (pkgs.callPackage ./_dreame.nix { }) ];
+
+            extraComponents = [
+              # Components required to complete the onboarding
+              "analytics"
+              "google_translate"
+              "met"
+              "radio_browser"
+              "shopping_list"
+              # Recommended for fast zlib compression
+              # https://www.home-assistant.io/integrations/isal
+              "isal"
+
+              "androidtv_remote"
+              "cast"
+              "kegtron"
+              "playstation_network"
+              "unifi_discovery"
+            ];
+            config = {
+              # Includes dependencies for a basic setup
+              # https://www.home-assistant.io/integrations/default_config/
+              default_config = { };
+              homeassistant = { };
+              http = {
+                use_x_forwarded_for = true;
+                trusted_proxies = [
+                  "127.0.0.1"
+                  "::1"
+                ];
+                server_host = [
+                  "0.0.0.0"
+                  "::"
+                ];
+                server_port = 8123;
+              };
+              lovelace = {
+                resources = [ ];
+                dashboards = {
+                  shield-living-room = {
+                    mode = "yaml";
+                    title = "SHIELD Living Room";
+                    icon = "mdi:remote";
+                    show_in_sidebar = true;
+                    filename = yaml.generate "shield-living-room.yaml" {
+                      views = [
+                        {
+                          type = "sections";
+                          sections = [
+                            {
+                              type = "grid";
+                              cards = [ (import ./_shield-remote.nix { entity = "shield_living_room"; }) ];
+                            }
+                          ];
+                        }
+                      ];
+                    };
+                  };
+                  shield-bedroom = {
+                    mode = "yaml";
+                    title = "SHIELD Bedroom";
+                    icon = "mdi:remote";
+                    show_in_sidebar = true;
+                    filename = yaml.generate "shield-bedroom.yaml" {
+                      views = [
+                        {
+                          type = "sections";
+                          sections = [
+                            {
+                              type = "grid";
+                              cards = [ (import ./_shield-remote.nix { entity = "shield"; }) ];
+                            }
+                          ];
+                        }
+                      ];
+                    };
                   };
                 };
               };
             };
           };
-        };
-        services.restic.backups.main.paths = [
-          "${config.services.home-assistant.configDir}/backups"
-        ];
-        services.nginx.virtualHosts."ha.skaug-bakke.no" = {
-          forceSSL = true;
-          useACMEHost = "skaug-bakke.no";
-          locations."/" = {
-            proxyPass = "http://127.0.0.1:8123";
-            proxyWebsockets = true;
+          restic.backups.main.paths = [
+            "${config.services.home-assistant.configDir}/backups"
+          ];
+          nginx.virtualHosts."ha.skaug-bakke.no" = {
+            forceSSL = true;
+            useACMEHost = "skaug-bakke.no";
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:8123";
+              proxyWebsockets = true;
+            };
           };
         };
         networking.firewall.allowedTCPPorts = [
