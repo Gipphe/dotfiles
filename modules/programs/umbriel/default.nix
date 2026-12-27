@@ -7,7 +7,7 @@
         enable = true;
         settings = {
           layout = {
-            gap = 5;
+            gap = 2;
             extent_presets = [
               0.333
               0.5
@@ -17,6 +17,12 @@
             scrolling = {
               default_extent_fraction = 0.5;
               center_on_overview_select = true;
+            };
+            struts = {
+              left = 0;
+              right = 0;
+              top = 0;
+              bottom = 0;
             };
           };
         };
