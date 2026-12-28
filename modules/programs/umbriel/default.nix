@@ -6,6 +6,9 @@
       programs.umbriel = {
         enable = true;
         settings = {
+          general = {
+            show_cheatsheet = false;
+          };
           layout = {
             gap = 2;
             extent_presets = [
