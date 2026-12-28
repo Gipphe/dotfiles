@@ -1,0 +1,14 @@
+{
+  "x86_64-linux": {
+    "url": "https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz",
+    "hash": "sha256-ModZhkjIU6cGK7XOLsU/P11OmpR3SNPOCuJdiTEb2jQ=",
+    "version": "2.1.1",
+    "last_updated": "2026-12-31T11:49:18Z"
+  },
+  "aarch64-linux": {
+    "url": "https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz",
+    "hash": "sha256-z5tfnBl0msSzAPGKecY3DbwdBD36ownN/IaRtvNNIz8=",
+    "version": "2.1.1",
+    "last_updated": "2026-12-31T11:49:19Z"
+  }
+}
