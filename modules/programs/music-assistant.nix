@@ -80,11 +80,7 @@
           ];
           # TODO: Remove once this is merged into nixos-unstable:
           # https://nixpk.gs/pr-tracker.html?pr=592292
-          package =
-            if options.boot.loader ? raspberry-pi then
-              inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.music-assistant
-            else
-              pkgs.music-assistant;
+          package = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.music-assistant;
         };
 
         nginx.virtualHosts."ma.skaug-bakke.no" = {
