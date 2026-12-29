@@ -71,7 +71,6 @@
             "hass"
             "hass_players"
             "sendspin"
-            "sendspin_source"
             "sonos"
             "spotify"
             "spotify_connect"
