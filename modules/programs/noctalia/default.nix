@@ -18,6 +18,9 @@
         };
         noctalia-diff-settings = pkgs.callPackage ./_scripts/noctalia-diff-settings.nix {
           noctalia = config.programs.noctalia.package;
+          # TODO: Remove once json-diff builds on nixos-unstable again.
+          # See https://github.com/NixOS/nixpkgs/pull/608554
+          json-diff = inputs.nixpkgs-raspberrypi.legacyPackages.${pkgs.stdenv.hostPlatform.system}.json-diff;
         };
       in
       {
