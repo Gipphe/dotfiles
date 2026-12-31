@@ -27,6 +27,7 @@
       den.aspects.programs.gnugrep
       den.aspects.programs.gnused
       den.aspects.programs.gnutar
+      den.aspects.programs.grocy
       den.aspects.programs.home-assistant
       den.aspects.programs.less
       den.aspects.programs.music-assistant
