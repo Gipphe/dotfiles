@@ -1,22 +1,30 @@
 { inputs, ... }: {
   den.aspects.programs.home-assistant = {
     nixos =
-      { pkgs, config, ... }:
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }@args:
       let
+        inherit (args.pkgs.stdenv.hostPlatform) system;
+        pkgs = inputs.nixpkgs.legacyPackages.${system};
         yaml = pkgs.formats.yaml { };
       in
       {
         services = {
           home-assistant = {
             enable = true;
-            package =
-              inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.home-assistant.overrideAttrs
-                {
-                  doInstallCheck = false;
-                };
+            package = pkgs.home-assistant.overrideAttrs {
+              doInstallCheck = false;
+            };
             openFirewallForComponents = true;
 
-            customComponents = [ (pkgs.callPackage ./_dreame.nix { }) ];
+            customComponents = [
+              (pkgs.callPackage ./_dreame.nix { })
+              pkgs.home-assistant-custom-components.localthings
+            ];
 
             extraComponents = [
               # Components required to complete the onboarding
@@ -109,6 +117,9 @@
             };
           };
         };
+        # localthings is not correctly recognized as writing to memory in the
+        # module, so we have to override it here.
+        systemd.services.home-assistant.serviceConfig.MemoryDenyWriteExecute = lib.mkForce false;
         networking.firewall.allowedTCPPorts = [
           80
           443

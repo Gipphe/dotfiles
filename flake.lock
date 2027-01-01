@@ -377,6 +377,21 @@
         "type": "github"
       }
     },
+    "flake-root_2": {
+      "locked": {
+        "lastModified": 1723604017,
+        "narHash": "sha256-rBtQ8gg+Dn4Sx/s+pvjdq3CB2wQNzx9XGFq/JVGCB6k=",
+        "owner": "srid",
+        "repo": "flake-root",
+        "rev": "b759a56851e10cb13f6b8e5698af7b59c44be26e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "srid",
+        "repo": "flake-root",
+        "type": "github"
+      }
+    },
     "flaketilities": {
       "inputs": {
         "nixpkgs": [
@@ -1395,6 +1410,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-music-assistant": {
+      "locked": {
+        "lastModified": 1797581531,
+        "narHash": "sha256-CrldVb/cEFWkBY8SsXQwCgO7yTITufLrs8BF9GC+ccg=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "efeb377579cc96b7d59aa55e433d4e99b1470a3a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "efeb377579cc96b7d59aa55e433d4e99b1470a3a",
+        "type": "github"
+      }
+    },
     "nixpkgs-nushell": {
       "locked": {
         "lastModified": 1795005909,
@@ -1727,6 +1758,7 @@
         "den": "den",
         "disko": "disko",
         "flake-parts": "flake-parts_2",
+        "flake-root": "flake-root",
         "flaketilities": "flaketilities",
         "giphtvim": "giphtvim",
         "headset-battery-indicator": "headset-battery-indicator",
@@ -1740,6 +1772,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-raspberrypi": "nixos-raspberrypi",
         "nixpkgs": "nixpkgs_7",
+        "nixpkgs-music-assistant": "nixpkgs-music-assistant",
         "nixpkgs-raspberrypi": [
           "nixos-raspberrypi",
           "nixpkgs"
@@ -1782,11 +1815,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1797344240,
-        "narHash": "sha256-M5s0WJx69spYhD0urbloeurHH3B0K1QNvAJFR+xkhnA=",
+        "lastModified": 1798576732,
+        "narHash": "sha256-PHOei8BRT1rXoBTzu41BYGlqoBUhJGP8PIoyUpsN2mI=",
         "owner": "Gipphe",
         "repo": "dotfiles-secrets",
-        "rev": "7aa9917a0ddd18181742dc723d7d1acd796adf26",
+        "rev": "2713f90278381833221cd740052deed44c0ced63",
         "type": "github"
       },
       "original": {
@@ -1870,7 +1903,7 @@
     "tricorder": {
       "inputs": {
         "flake-parts": "flake-parts_5",
-        "flake-root": "flake-root",
+        "flake-root": "flake-root_2",
         "git-hooks": "git-hooks_2",
         "haskell-nix": "haskell-nix",
         "nixpkgs": [

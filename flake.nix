@@ -6,6 +6,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:nixos/nixos-hardware";
+    # TODO: Remove once music-assistant passes its tests again.
+    nixpkgs-music-assistant.url = "github:nixos/nixpkgs/efeb377579cc96b7d59aa55e433d4e99b1470a3a";
 
     nix-on-droid = {
       url = "github:nix-community/nix-on-droid";
@@ -119,6 +121,7 @@
 
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
     nixpkgs-raspberrypi.follows = "nixos-raspberrypi/nixpkgs";
+    flake-root.url = "github:srid/flake-root";
   };
 
   nixConfig = {
